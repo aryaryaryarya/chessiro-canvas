@@ -365,6 +365,20 @@ For arbitrary square tinting (eval heatmaps, threat maps, lesson highlights) use
 />
 ```
 
+By default the selection fill paints over a highlight on the same square. Set
+`highlightsOverSelection` to keep the highlight colour visible on a square that is
+also selected, for example a hint that tints the piece to move and leaves it selected
+so the player can move at once. A selection border (`selectedStyle: 'border'` or
+`'both'`) is still drawn.
+
+```tsx
+<ChessiroCanvas
+  position={fen}
+  highlightedSquares={{ e2: 'rgba(80, 200, 120, 0.6)' }}
+  highlightsOverSelection
+/>
+```
+
 See [`SquareVisuals`](#exported-types) for the full option list, including ring radii,
 border widths, and corner radius.
 
@@ -1056,6 +1070,7 @@ All props are optional. The component forwards a `ref` of type
 | `showNotation` | `boolean` | `true` | Show file/rank coordinates. |
 | `notationVisuals` | `Partial<NotationVisuals>` | — | Font, size, weight, colors, offsets. |
 | `highlightedSquares` | `Record<string, string>` | `{}` | Arbitrary square background colors. |
+| `highlightsOverSelection` | `boolean` | `false` | On a square that is both highlighted and selected, show the highlight colour instead of the selection fill. |
 | `squareVisuals` | `Partial<SquareVisuals>` | — | Legal/premove indicators, marks, selection, check, drag hover. |
 | `promotionVisuals` | `Partial<PromotionVisuals>` | — | Promotion dialog backdrop, panel, options, text. |
 | `overlayVisuals` | `Partial<OverlayVisuals>` | — | Default overlay bubble style (ignored when `overlayRenderer` is set). |

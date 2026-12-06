@@ -2174,6 +2174,12 @@ export interface ChessiroCanvasProps {
   boardRadius?: string | number;
   showNotation?: boolean;
   highlightedSquares?: Record<string, string>; // square → color
+  /**
+   * When a square is both highlighted and selected, show the highlight colour
+   * instead of the selection fill (a selection border, if styled, still shows).
+   * Default: false (the selection fill wins).
+   */
+  highlightsOverSelection?: boolean;
   squareVisuals?: Partial<SquareVisuals>;
   arrowVisuals?: Partial<ArrowVisuals>;
   notationVisuals?: Partial<NotationVisuals>;

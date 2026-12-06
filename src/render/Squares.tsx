@@ -17,6 +17,8 @@ interface SquaresProps {
   occupiedSquares?: Set<string>;
   markedSquares?: Record<string, boolean>;
   highlightedSquares?: Record<string, string>;
+  /** Let a `highlightedSquares` colour show through the selection fill. Default: false. */
+  highlightsOverSelection?: boolean;
   squareVisuals?: Partial<SquareVisuals>;
   check?: string | null;
   lastMoveColor?: string;
@@ -66,6 +68,7 @@ interface SquareCellProps {
   isCheck: boolean;
   isOccupied: boolean;
   customHighlight?: string;
+  highlightsOverSelection: boolean;
   highlightColor: string;
   selectedColor: string;
   dragOverColor: string;
@@ -90,6 +93,7 @@ const SquareCell = memo(function SquareCell({
   isCheck,
   isOccupied,
   customHighlight,
+  highlightsOverSelection,
   highlightColor,
   selectedColor,
   dragOverColor,
@@ -124,10 +128,13 @@ const SquareCell = memo(function SquareCell({
     outlineOffset = '-2px';
   }
 
-  // Selected square (stays highlighted during drag too)
+  // Selected square (stays highlighted during drag too). With
+  // `highlightsOverSelection`, a custom highlight keeps its colour and the
+  // selection fill is skipped; a selection border is still drawn.
   if (isSelected) {
     const style = visuals.selectedStyle;
-    if (style === 'fill' || style === 'both') {
+    const keepHighlight = highlightsOverSelection && !!customHighlight;
+    if ((style === 'fill' || style === 'both') && !keepHighlight) {
       bg = selectedColor;
     }
     if (style === 'border' || style === 'both') {
@@ -216,6 +223,7 @@ export const Squares = memo(function Squares({
   premoveCurrent,
   markedSquares = EMPTY_MARKS,
   highlightedSquares = EMPTY_HIGHLIGHTS,
+  highlightsOverSelection = false,
   squareVisuals = EMPTY_SQUARE_VISUALS,
   check,
   lastMoveColor,
@@ -294,6 +302,7 @@ export const Squares = memo(function Squares({
           isCheck={check === sq}
           isOccupied={!!occupiedSquares?.has(sq)}
           customHighlight={highlightedSquares[sq]}
+          highlightsOverSelection={highlightsOverSelection}
           highlightColor={highlightColor}
           selectedColor={selectedColor}
           dragOverColor={dragOverColor}

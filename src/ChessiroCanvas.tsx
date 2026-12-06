@@ -97,6 +97,7 @@ export const ChessiroCanvas = forwardRef<ChessiroCanvasRef, ChessiroCanvasProps>
       boardRadius = 0,
       showNotation = true,
       highlightedSquares = EMPTY_OBJECT,
+      highlightsOverSelection = false,
       squareVisuals,
       arrowVisuals,
       notationVisuals,
@@ -665,6 +666,7 @@ export const ChessiroCanvas = forwardRef<ChessiroCanvasRef, ChessiroCanvasProps>
                 occupiedSquares={occupiedSquares}
                 markedSquares={interaction.activeMarkedSquares}
                 highlightedSquares={highlightedSquares}
+                highlightsOverSelection={highlightsOverSelection}
                 squareVisuals={squareVisuals}
                 check={check}
               />

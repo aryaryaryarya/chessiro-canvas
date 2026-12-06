@@ -347,6 +347,7 @@ export const PROP_GROUPS: { title: string; rows: PropRow[] }[] = [
       { prop: 'notationVisuals', type: 'Partial<NotationVisuals>', def: '—', notes: 'Font, size, weight, colors, offsets.' },
       { prop: 'promotionVisuals', type: 'Partial<PromotionVisuals>', def: '—', notes: 'Promotion dialog styling.' },
       { prop: 'highlightedSquares', type: 'Record<string, string>', def: '{}', notes: 'Arbitrary square background colors.' },
+      { prop: 'highlightsOverSelection', type: 'boolean', def: 'false', notes: 'Highlight colour wins over the selection fill on the same square.' },
     ],
   },
   {
